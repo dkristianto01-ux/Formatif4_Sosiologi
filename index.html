@@ -1,0 +1,1512 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Formatif Bab 4 – Sosiologi Kelas 10 | SMA BPK Penabur Tasikmalaya</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;900&family=Source+Serif+4:ital,opsz,wght@0,8..60,300;0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<style>
+  :root {
+    --navy:     #0d2b55;
+    --gold:     #c9a84c;
+    --gold-lt:  #f0d98a;
+    --cream:    #fdf8f0;
+    --red:      #b32222;
+    --text:     #1a1a2e;
+    --muted:    #5a6378;
+    --border:   #d0c5b0;
+    --sec-bg:   #f5f0e8;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--cream);
+    font-family: 'Source Serif 4', Georgia, serif;
+    color: var(--text);
+    min-height: 100vh;
+    background-image:
+      radial-gradient(ellipse at 10% 0%,  rgba(13,43,85,.07)  0%, transparent 60%),
+      radial-gradient(ellipse at 90% 100%, rgba(201,168,76,.08) 0%, transparent 60%);
+  }
+
+  /* ═══════════════════════════════════════════
+     IDENTITY PAGE
+  ═══════════════════════════════════════════ */
+  #identity-page {
+    position: fixed; inset: 0; z-index: 300;
+    background: var(--cream);
+    background-image:
+      radial-gradient(ellipse at 10% 0%,  rgba(13,43,85,.07)  0%, transparent 55%),
+      radial-gradient(ellipse at 90% 100%, rgba(201,168,76,.08) 0%, transparent 55%);
+    display: flex; align-items: center; justify-content: center;
+    padding: 1.5rem; overflow-y: auto;
+  }
+  #identity-page.hidden { display: none; }
+
+  .idp-wrap { max-width: 530px; width: 100%; }
+
+  .idp-header {
+    background: var(--navy);
+    padding: 2rem 1.75rem 1.75rem;
+    border-radius: 8px 8px 0 0;
+    text-align: center;
+    border: 3px solid var(--navy);
+    border-bottom: none;
+  }
+  .idp-school {
+    font-family: 'Playfair Display', serif;
+    font-size: 0.82rem; letter-spacing: .14em;
+    text-transform: uppercase; color: var(--gold);
+    margin-bottom: .4rem;
+  }
+  .idp-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.75rem; color: #fff; line-height: 1.2;
+    margin-bottom: .2rem;
+  }
+  .idp-sub { font-size: .875rem; color: rgba(255,255,255,.65); }
+
+  .idp-card {
+    background: #fff;
+    border: 3px solid var(--navy);
+    border-top: none;
+    border-radius: 0 0 8px 8px;
+    padding: 2rem 2rem 1.75rem;
+    box-shadow: 0 10px 40px rgba(0,0,0,.14);
+  }
+  .idp-card-head { text-align: center; margin-bottom: 1.4rem; }
+  .idp-card-head .ico { font-size: 2.2rem; display: block; margin-bottom: .35rem; }
+  .idp-card-head h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem; color: var(--navy); margin-bottom: .25rem;
+  }
+  .idp-card-head p { font-size: .875rem; color: var(--muted); }
+
+  .attempts-notice {
+    display: flex; gap: .7rem; align-items: flex-start;
+    background: #fffbea;
+    border: 1px solid #e8d44e;
+    border-left: 4px solid var(--gold);
+    border-radius: 0 4px 4px 0;
+    padding: .8rem 1rem;
+    margin-bottom: 1.4rem;
+    font-size: .86rem; line-height: 1.6; color: #6b5200;
+  }
+  .attempts-notice .ni { font-size: 1rem; flex-shrink: 0; margin-top: .1rem; }
+
+  .idp-form { display: flex; flex-direction: column; gap: .9rem; margin-bottom: 1.2rem; }
+  .idp-row  { display: grid; grid-template-columns: 1fr 1fr; gap: .9rem; }
+
+  .idp-field { display: flex; flex-direction: column; gap: .3rem; }
+  .idp-field label {
+    font-size: .76rem; font-weight: 700;
+    text-transform: uppercase; letter-spacing: .06em; color: var(--muted);
+  }
+  .idp-field label .req { color: var(--red); margin-left: .15rem; }
+  .idp-field input, .idp-field select {
+    border: 1.5px solid var(--border); border-radius: 4px;
+    padding: .6rem .85rem;
+    font-family: 'Source Serif 4', serif; font-size: 1rem;
+    color: var(--text); background: #fff;
+    transition: border-color .2s, box-shadow .2s;
+  }
+  .idp-field input:focus, .idp-field select:focus {
+    outline: none; border-color: var(--navy);
+    box-shadow: 0 0 0 3px rgba(13,43,85,.1);
+  }
+  .idp-field input.err, .idp-field select.err { border-color: var(--red); }
+
+  .attempt-chip {
+    font-size: .8rem; padding: .4rem .7rem;
+    border-radius: 4px; margin-top: .3rem; line-height: 1.45;
+    display: none;
+  }
+  .attempt-chip.ok   { background:#edf9f0; color:#135c2e; border:1px solid #9dd8b2; }
+  .attempt-chip.warn { background:#fffbea; color:#7a5900; border:1px solid #e8d44e; }
+  .attempt-chip.bad  { background:#fef0f0; color:#9c1b1b; border:1px solid #f5a9a9; }
+
+  .idp-err-msg {
+    background: #fef0f0; border:1px solid #f5a9a9;
+    color:#9c1b1b; border-radius:4px;
+    padding:.55rem .85rem; font-size:.875rem;
+    margin-bottom:.9rem; display:none;
+  }
+
+  .btn-start {
+    width: 100%; background: var(--navy); color: #fff;
+    font-family: 'Playfair Display', serif;
+    font-size: 1.05rem; letter-spacing: .06em;
+    padding: .95rem 2rem; border: none; border-radius: 4px;
+    cursor: pointer; transition: background .2s, transform .1s;
+    box-shadow: 0 4px 14px rgba(13,43,85,.3);
+    margin-bottom: .85rem;
+  }
+  .btn-start:hover  { background: #163d78; transform: translateY(-1px); }
+  .btn-start:active { transform: translateY(0); }
+
+  .idp-note {
+    text-align: center; font-size: .8rem; color: var(--muted); line-height: 1.5;
+  }
+
+  /* ═══════════════════════════════════════════
+     MAX-ATTEMPTS SCREEN
+  ═══════════════════════════════════════════ */
+  #max-attempts-screen {
+    display: none; position: fixed; inset: 0;
+    background: var(--navy); z-index: 9999;
+    align-items: center; justify-content: center;
+    flex-direction: column; text-align: center; padding: 2rem;
+  }
+  #max-attempts-screen.active { display: flex; }
+  .mas-icon { font-size: 5rem; margin-bottom: 1.25rem; }
+  .mas-title {
+    font-family: 'Playfair Display', serif;
+    color: var(--gold); font-size: 1.85rem; margin-bottom: .85rem;
+  }
+  .mas-body {
+    color: rgba(255,255,255,.8); font-size: 1rem;
+    max-width: 460px; line-height: 1.8; margin-bottom: .75rem;
+  }
+  .mas-email {
+    background: rgba(255,255,255,.1); border-radius: 6px;
+    padding: .45rem 1.5rem; color: var(--gold-lt);
+    font-size: 1.05rem; font-weight: 600;
+    margin: .6rem 0 1.25rem; word-break: break-all;
+    max-width: 440px;
+  }
+
+  /* ═══════════════════════════════════════════
+     AUTO-SUBMIT OVERLAY
+  ═══════════════════════════════════════════ */
+  #autosubmit-overlay {
+    display: none; position: fixed; inset: 0;
+    background: rgba(13,43,85,.9); backdrop-filter: blur(6px);
+    z-index: 6000; align-items: center; justify-content: center;
+  }
+  #autosubmit-overlay.active { display: flex; }
+  .as-card {
+    background: #fff; border-radius: 10px;
+    padding: 2.5rem 2rem; max-width: 420px; width: 90%;
+    text-align: center; border-top: 6px solid var(--red);
+    box-shadow: 0 24px 70px rgba(0,0,0,.4);
+    animation: popIn .3s ease;
+  }
+  .as-icon { font-size: 3.5rem; margin-bottom: .6rem; }
+  .as-card h2 {
+    font-family: 'Playfair Display', serif;
+    color: var(--red); font-size: 1.6rem; margin-bottom: .7rem;
+  }
+  .as-card p { color: var(--muted); font-size: .94rem; line-height: 1.7; }
+  .as-spinner {
+    width: 36px; height: 36px; margin: 1.4rem auto 0;
+    border: 4px solid #eee; border-top-color: var(--navy);
+    border-radius: 50%; animation: spin .85s linear infinite;
+  }
+
+  /* ═══════════════════════════════════════════
+     LOCKED SCREEN
+  ═══════════════════════════════════════════ */
+  #locked-screen {
+    display: none; position: fixed; inset: 0;
+    background: var(--navy); z-index: 9999;
+    align-items: center; justify-content: center;
+    flex-direction: column; text-align: center; padding: 2rem;
+  }
+  #locked-screen.active { display: flex; }
+  .ls-icon { font-size: 5rem; margin-bottom: 1.5rem; }
+  .ls-title {
+    font-family: 'Playfair Display', serif;
+    color: var(--gold); font-size: 2rem; margin-bottom: 1rem;
+  }
+  .ls-body { color: rgba(255,255,255,.75); font-size: 1.05rem; max-width: 480px; line-height: 1.7; }
+
+  /* ═══════════════════════════════════════════
+     TIMER BAR
+  ═══════════════════════════════════════════ */
+  #timer-bar {
+    position: sticky; top: 0; z-index: 100;
+    background: var(--navy); display: none;
+    align-items: center; justify-content: space-between; flex-wrap: wrap;
+    padding: .7rem 1.75rem; gap: .5rem;
+    box-shadow: 0 2px 12px rgba(13,43,85,.35);
+  }
+  #timer-bar.visible { display: flex; }
+  .bar-title {
+    font-family: 'Playfair Display', serif;
+    color: var(--gold); font-size: .95rem; letter-spacing: .05em;
+  }
+  #timer-display {
+    font-family: 'Source Serif 4', monospace;
+    font-size: 1.5rem; font-weight: 600; color: #fff;
+    background: rgba(255,255,255,.1);
+    padding: .22rem .95rem; border-radius: 6px;
+    letter-spacing: .1em; transition: color .3s, background .3s;
+  }
+  #timer-display.warn { color: #ff6b6b; background: rgba(255,50,50,.18); }
+  .bar-right { display: flex; align-items: center; gap: .6rem; flex-wrap: wrap; justify-content: flex-end; }
+  #blur-badge {
+    display: flex; align-items: center; gap: .35rem;
+    background: rgba(179,34,34,.18); color: #ff9090;
+    font-size: .8rem; font-weight: 600;
+    padding: .26rem .75rem; border-radius: 20px; letter-spacing: .03em;
+    transition: background .3s;
+  }
+  #blur-badge.has-exits { background: rgba(179,34,34,.38); color: #ffbcbc; }
+  .petunjuk-badge {
+    background: var(--gold); color: var(--navy);
+    font-weight: 700; font-size: .76rem;
+    padding: .28rem .85rem; border-radius: 20px; letter-spacing: .04em;
+  }
+
+  /* ═══════════════════════════════════════════
+     EXAM WRAPPER
+  ═══════════════════════════════════════════ */
+  #exam-wrapper { max-width: 860px; margin: 0 auto; padding: 2.5rem 2rem 4rem; }
+
+  .exam-header {
+    text-align: center;
+    border: 3px double var(--gold); border-radius: 4px;
+    padding: 2rem 1.5rem 1.5rem; margin-bottom: 1.5rem;
+    background: linear-gradient(135deg, rgba(13,43,85,.04), rgba(201,168,76,.06));
+    position: relative;
+  }
+  .exam-header::before {
+    content: ''; position: absolute; inset: 6px;
+    border: 1px solid var(--gold-lt); border-radius: 2px; pointer-events: none;
+  }
+  .school-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem; letter-spacing: .12em; color: var(--navy);
+    text-transform: uppercase; margin-bottom: .25rem;
+  }
+  .exam-title { font-family: 'Playfair Display', serif; font-size: 2rem; color: var(--navy); line-height: 1.2; margin: .5rem 0 .25rem; }
+  .exam-subtitle { font-size: .95rem; color: var(--muted); }
+  .exam-year { font-size: .875rem; color: var(--muted); margin-top: .25rem; }
+
+  /* student info strip */
+  .student-strip {
+    display: flex; flex-wrap: wrap; gap: .6rem;
+    background: var(--navy); border-radius: 4px;
+    padding: .75rem 1.25rem; margin-bottom: 1.5rem;
+    font-size: .84rem;
+  }
+  .ss-item { display: flex; align-items: center; gap: .3rem; color: rgba(255,255,255,.8); }
+  .ss-item strong { color: var(--gold-lt); }
+  .ss-divider { color: rgba(255,255,255,.25); }
+  .ss-attempt {
+    margin-left: auto;
+    background: rgba(255,255,255,.12);
+    border-radius: 20px; padding: .2rem .8rem;
+    color: var(--gold-lt); font-size: .8rem; font-weight: 700;
+  }
+
+  .instruction-banner {
+    background: var(--navy); color: var(--gold-lt);
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem; letter-spacing: .08em;
+    text-align: center; padding: .85rem 1.5rem;
+    border-radius: 4px; margin-bottom: 2rem;
+    box-shadow: 0 3px 10px rgba(13,43,85,.2);
+  }
+
+  /* ═══════════════════════════════════════════
+     SECTION BLOCKS
+  ═══════════════════════════════════════════ */
+  .section-block {
+    background: #fff; border: 1px solid var(--border);
+    border-radius: 4px; margin-bottom: 2.5rem; overflow: hidden;
+    box-shadow: 0 2px 8px rgba(0,0,0,.05);
+  }
+  .section-header {
+    background: var(--navy); color: #fff;
+    padding: 1rem 1.75rem;
+    font-family: 'Playfair Display', serif; font-size: 1.05rem;
+  }
+  .section-header span { color: var(--gold); margin-right: .5rem; }
+  .section-body { padding: 1.5rem 1.75rem; }
+
+  /* PG */
+  .question-item { display: flex; gap: .75rem; padding: 1rem 0; border-bottom: 1px solid #f0ece4; }
+  .question-item:last-child { border-bottom: none; }
+  .q-number {
+    flex-shrink: 0; width: 28px; height: 28px;
+    background: var(--navy); color: #fff; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: .8rem; font-weight: 700; margin-top: .1rem;
+  }
+  .q-content { flex: 1; }
+  .q-text { line-height: 1.6; margin-bottom: .75rem; font-size: .97rem; }
+  .options-grid { display: flex; flex-direction: column; gap: .45rem; }
+  .option-label {
+    display: flex; align-items: flex-start; gap: .6rem;
+    cursor: pointer; padding: .4rem .7rem; border-radius: 4px;
+    transition: background .15s; font-size: .93rem;
+    border: 1.5px solid transparent;
+  }
+  .option-label:hover { background: rgba(13,43,85,.05); }
+  .option-label input[type="radio"] { margin-top: 3px; accent-color: var(--navy); flex-shrink: 0; }
+  .option-label.selected { background: rgba(13,43,85,.08); border-color: rgba(13,43,85,.25); }
+
+  /* Matching */
+  .match-table { width: 100%; border-collapse: collapse; }
+  .match-table th {
+    background: var(--sec-bg); font-size: .82rem; text-transform: uppercase;
+    letter-spacing: .05em; padding: .6rem 1rem; text-align: left;
+    color: var(--navy); border-bottom: 2px solid var(--border);
+  }
+  .match-table td { padding: .65rem 1rem; border-bottom: 1px solid #f0ece4; vertical-align: middle; }
+  .match-table tr:last-child td { border-bottom: none; }
+  .match-table td:first-child { width: 32px; font-weight: 700; color: var(--navy); }
+  .match-table td:nth-child(2) { font-size: .95rem; }
+  .match-table select {
+    border: 1.5px solid var(--border); border-radius: 4px;
+    padding: .35rem .65rem; font-family: 'Source Serif 4', serif;
+    font-size: .92rem; background: #fff; color: var(--text);
+    min-width: 60px; cursor: pointer; transition: border-color .2s;
+  }
+  .match-table select:focus { outline: none; border-color: var(--navy); }
+  .col-b-list { margin: 0; padding: 0; list-style: none; }
+  .col-b-list li { padding: .4rem 0; font-size: .87rem; color: var(--muted); border-bottom: 1px dashed #e0dbd0; }
+  .col-b-list li:last-child { border-bottom: none; }
+  .col-b-list li strong { color: var(--navy); margin-right: .3rem; }
+
+  /* Logic */
+  .logic-group { margin-bottom: 1.75rem; }
+  .logic-group-title {
+    font-family: 'Playfair Display', serif; font-size: .95rem; color: var(--navy);
+    background: var(--sec-bg); padding: .5rem 1rem;
+    border-left: 4px solid var(--gold); border-radius: 0 4px 4px 0;
+    margin-bottom: 1rem;
+  }
+  .logic-item {
+    display: grid; grid-template-columns: 1fr auto;
+    gap: 1rem; align-items: center;
+    padding: .8rem 0; border-bottom: 1px solid #f0ece4;
+  }
+  .logic-item:last-child { border-bottom: none; }
+  .logic-premise { font-size: .93rem; line-height: 1.6; color: var(--text); }
+  .logic-premise em { color: var(--muted); font-style: italic; font-size: .85rem; display: block; }
+  .logic-answer {
+    border: 1.5px solid var(--border); border-radius: 4px;
+    padding: .4rem .75rem; font-family: 'Source Serif 4', serif;
+    font-size: .92rem; width: 220px; background: #fff;
+    transition: border-color .2s;
+  }
+  .logic-answer:focus { outline: none; border-color: var(--navy); }
+
+  /* Essay */
+  .keywords-display { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: 1.25rem; }
+  .keyword-chip {
+    background: var(--navy); color: var(--gold-lt);
+    padding: .3rem .85rem; border-radius: 20px;
+    font-size: .85rem; font-weight: 600;
+  }
+  .essay-instructions {
+    background: var(--sec-bg); border-left: 4px solid var(--gold);
+    padding: .9rem 1rem; border-radius: 0 4px 4px 0;
+    margin-bottom: 1rem; font-size: .88rem; line-height: 1.7;
+  }
+  .essay-instructions li { margin-left: 1.2rem; }
+  .essay-textarea {
+    width: 100%; min-height: 280px;
+    border: 1.5px solid var(--border); border-radius: 4px;
+    padding: 1rem; font-family: 'Source Serif 4', serif;
+    font-size: .97rem; line-height: 1.8; color: var(--text);
+    resize: vertical; background: #fff; transition: border-color .2s;
+  }
+  .essay-textarea:focus { outline: none; border-color: var(--navy); }
+  .char-counter { text-align: right; font-size: .8rem; color: var(--muted); margin-top: .4rem; }
+
+  /* Submit */
+  .submit-area { text-align: center; padding: 2rem 0 1rem; }
+  .btn-submit {
+    background: var(--navy); color: #fff;
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem; letter-spacing: .06em;
+    padding: .9rem 3rem; border: none; border-radius: 4px;
+    cursor: pointer; transition: background .2s, transform .1s;
+    box-shadow: 0 4px 14px rgba(13,43,85,.35);
+  }
+  .btn-submit:hover  { background: #163d78; transform: translateY(-1px); }
+  .btn-submit:active { transform: translateY(0); }
+  .submit-note { font-size: .85rem; color: var(--muted); margin-top: .75rem; }
+
+  /* Result Modal */
+  #result-overlay {
+    display: none; position: fixed; inset: 0;
+    background: rgba(13,43,85,.6); backdrop-filter: blur(4px);
+    z-index: 500; align-items: center; justify-content: center;
+  }
+  #result-overlay.active { display: flex; }
+  .result-card {
+    background: #fff; border-radius: 8px;
+    padding: 2.5rem; max-width: 480px; width: 90%;
+    text-align: center; box-shadow: 0 20px 60px rgba(0,0,0,.25);
+    border-top: 6px solid var(--gold); animation: popIn .3s ease;
+  }
+  .result-card h2 { font-family: 'Playfair Display', serif; color: var(--navy); margin-bottom: .75rem; }
+  .result-card p  { color: var(--muted); line-height: 1.7; margin-bottom: 1.5rem; }
+  .btn-download {
+    display: inline-block; background: var(--gold); color: var(--navy);
+    font-family: 'Playfair Display', serif; font-weight: 700;
+    font-size: 1rem; padding: .8rem 2rem; border-radius: 4px;
+    border: none; cursor: pointer; transition: background .2s;
+    box-shadow: 0 3px 10px rgba(201,168,76,.4);
+  }
+  .btn-download:hover { background: var(--gold-lt); }
+
+  /* Blur warning */
+  #blur-warning-overlay {
+    display: none; position: fixed; inset: 0;
+    background: rgba(150,10,10,.72); backdrop-filter: blur(6px);
+    z-index: 8000; align-items: center; justify-content: center;
+  }
+  #blur-warning-overlay.active { display: flex; }
+  .blur-card {
+    background: #fff; border-radius: 8px;
+    padding: 2.5rem 2rem; max-width: 460px; width: 92%;
+    text-align: center; box-shadow: 0 24px 70px rgba(0,0,0,.4);
+    border-top: 6px solid var(--red); animation: popIn .25s ease;
+  }
+  .blur-card .bico  { font-size: 3.5rem; margin-bottom: .75rem; }
+  .blur-card h2 { font-family: 'Playfair Display', serif; color: var(--red); font-size: 1.45rem; margin-bottom: .6rem; }
+  .blur-card p  { color: var(--text); font-size: .96rem; line-height: 1.7; margin-bottom: .5rem; }
+  .blur-count-pill {
+    display: inline-block; background: var(--red); color: #fff;
+    font-family: 'Playfair Display', serif; font-size: .9rem; font-weight: 700;
+    padding: .35rem 1.1rem; border-radius: 20px; margin: .5rem 0 1.25rem;
+  }
+  .blur-verse {
+    background: var(--sec-bg); border-left: 4px solid var(--gold);
+    border-radius: 0 4px 4px 0; padding: .85rem 1rem;
+    font-size: .88rem; color: var(--muted); font-style: italic;
+    line-height: 1.65; margin-bottom: 1.5rem; text-align: left;
+  }
+  .blur-verse strong { color: var(--navy); font-style: normal; }
+  .btn-blur-close {
+    background: var(--navy); color: #fff;
+    font-family: 'Playfair Display', serif; font-size: 1rem; letter-spacing: .05em;
+    padding: .75rem 2.25rem; border: none; border-radius: 4px;
+    cursor: pointer; transition: background .2s, transform .1s;
+    box-shadow: 0 4px 14px rgba(13,43,85,.35);
+  }
+  .btn-blur-close:hover { background: #163d78; }
+
+  /* Animations */
+  @keyframes popIn { from { transform: scale(.88); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+  @keyframes spin  { to { transform: rotate(360deg); } }
+
+  /* Responsive */
+  @media (max-width: 640px) {
+    .idp-row { grid-template-columns: 1fr; }
+    .logic-item { grid-template-columns: 1fr; }
+    .logic-answer { width: 100%; }
+    #timer-bar { flex-wrap: wrap; gap: .5rem; justify-content: center; }
+    .exam-title { font-size: 1.5rem; }
+    .student-strip { flex-direction: column; gap: .4rem; }
+    .ss-attempt { margin-left: 0; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ══════════════════════════════════════
+     IDENTITY PAGE  (shown first)
+══════════════════════════════════════ -->
+<div id="identity-page">
+  <div class="idp-wrap">
+    <div class="idp-header">
+      <div class="idp-school">SMA BPK Penabur Tasikmalaya</div>
+      <div class="idp-title">Formatif Bab 4 — Sosiologi</div>
+      <div class="idp-sub">Kelas 10 &nbsp;|&nbsp; Tahun Pelajaran 2025 / 2026</div>
+    </div>
+    <div class="idp-card">
+      <div class="idp-card-head">
+        <span class="ico">📋</span>
+        <h2>Halaman Identitas Peserta</h2>
+        <p>Isi data Anda dengan benar sebelum memulai ujian.</p>
+      </div>
+
+      <div class="attempts-notice">
+        <span class="ni">⚠️</span>
+        <div>
+          <strong>Perhatian:</strong> Setiap peserta hanya memiliki
+          <strong>maksimal 3 kali kesempatan</strong> mengerjakan soal ini,
+          terdeteksi berdasarkan <strong>email sekolah</strong> yang didaftarkan.
+        </div>
+      </div>
+
+      <div class="idp-form">
+        <!-- EMAIL -->
+        <div class="idp-field">
+          <label for="id-email">Email Sekolah <span class="req">*</span></label>
+          <input type="email" id="id-email" placeholder="nama@siswa.bpkpenabur.id" autocomplete="off">
+          <div id="attempt-chip" class="attempt-chip"></div>
+        </div>
+
+        <!-- KELAS + NO ABSEN -->
+        <div class="idp-row">
+          <div class="idp-field">
+            <label for="id-kelas">Kelas <span class="req">*</span></label>
+            <select id="id-kelas">
+              <option value="">— Pilih Kelas —</option>
+              <option value="10-1">10-1</option>
+              <option value="10-2">10-2</option>
+            </select>
+          </div>
+          <div class="idp-field">
+            <label for="id-absen">No. Absen <span class="req">*</span></label>
+            <input type="number" id="id-absen" placeholder="01" min="1" max="45" autocomplete="off">
+          </div>
+        </div>
+
+        <!-- NAMA -->
+        <div class="idp-field">
+          <label for="id-nama">Nama Lengkap <span class="req">*</span></label>
+          <input type="text" id="id-nama" placeholder="Tulis nama lengkap Anda" autocomplete="off">
+        </div>
+      </div>
+
+      <div id="idp-err" class="idp-err-msg"></div>
+
+      <button class="btn-start" onclick="startExam()">✦ &nbsp;Mulai Mengerjakan Soal</button>
+      <p class="idp-note">
+        ⏱ Waktu pengerjaan: <strong>80 menit</strong> &nbsp;|&nbsp;
+        Soal akan otomatis dikumpulkan saat waktu habis.
+      </p>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════
+     MAX-ATTEMPTS SCREEN
+══════════════════════════════════════ -->
+<div id="max-attempts-screen">
+  <div class="mas-icon">🚫</div>
+  <div class="mas-title">Kesempatan Habis</div>
+  <p class="mas-body">Email berikut telah mencapai batas maksimal <strong>3 kali</strong> pengerjaan soal:</p>
+  <div class="mas-email" id="mas-email-display">—</div>
+  <p class="mas-body">Silakan hubungi Bapak/Ibu Guru untuk informasi lebih lanjut.</p>
+</div>
+
+<!-- ══════════════════════════════════════
+     BLUR WARNING
+══════════════════════════════════════ -->
+<div id="blur-warning-overlay">
+  <div class="blur-card">
+    <div class="bico">⚠️</div>
+    <h2>Peringatan Integritas!</h2>
+    <p>Kamu baru saja <strong>keluar dari jendela ujian</strong>. Tindakan ini <strong>tercatat secara otomatis</strong> dan akan muncul pada laporan hasil ujian.</p>
+    <div class="blur-count-pill" id="blur-count-label">Keluar jendela: 1 kali</div>
+    <div class="blur-verse">
+      <strong>✦ Ingatlah:</strong><br>
+      "Sesungguhnya Allah mengetahui apa yang tersembunyi dan apa yang nyata."<br><br>
+      Ujian adalah cermin kejujuran dan ketekunan dirimu. Bersikaplah <strong>jujur</strong> dan <strong>tekun</strong> — hasil yang diraih dengan usaha sendiri jauh lebih berharga.
+    </div>
+    <button class="btn-blur-close" onclick="closeBlurWarning()">✔ Kembali Mengerjakan Soal</button>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════
+     LOCKED SCREEN
+══════════════════════════════════════ -->
+<div id="locked-screen">
+  <div class="ls-icon" id="ls-icon">🔒</div>
+  <div class="ls-title" id="ls-title">Sesi Ujian Telah Berakhir</div>
+  <p class="ls-body" id="ls-body">Sesi pengerjaan soal ini telah ditutup. Silakan hubungi Bapak/Ibu Guru untuk informasi lebih lanjut.</p>
+</div>
+
+<!-- ══════════════════════════════════════
+     TIMER BAR
+══════════════════════════════════════ -->
+<div id="timer-bar">
+  <span class="bar-title">⏱ Sisa Waktu</span>
+  <div id="timer-display">80:00</div>
+  <div class="bar-right">
+    <div id="blur-badge">👁 Keluar jendela: <span id="badge-count">0</span>×</div>
+    <span class="petunjuk-badge">JUJUR &amp; TEKUN!</span>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════
+     EXAM WRAPPER
+══════════════════════════════════════ -->
+<div id="exam-wrapper" style="display:none">
+
+  <div class="exam-header">
+    <div class="school-name">SMA BPK Penabur Tasikmalaya</div>
+    <div class="exam-title">Formatif Bab 4</div>
+    <div class="exam-subtitle">Mata Pelajaran Sosiologi — Kelas 10</div>
+    <div class="exam-year">Tahun Pelajaran 2025 / 2026</div>
+  </div>
+
+  <!-- Student info strip (filled by JS) -->
+  <div class="student-strip" id="student-strip">
+    <span class="ss-item">👤 <strong id="ss-nama">—</strong></span>
+    <span class="ss-divider">|</span>
+    <span class="ss-item">📧 <span id="ss-email">—</span></span>
+    <span class="ss-divider">|</span>
+    <span class="ss-item">🏫 Kelas&nbsp;<strong id="ss-kelas">—</strong></span>
+    <span class="ss-divider">|</span>
+    <span class="ss-item">📋 No.&nbsp;<strong id="ss-absen">—</strong></span>
+    <span class="ss-attempt" id="ss-attempt">Percobaan ke-1 dari 3</span>
+  </div>
+
+  <div class="instruction-banner">✦ KERJAKAN SECARA JUJUR DAN TEKUN! ✦</div>
+
+  <!-- ── BAGIAN A ── -->
+  <div class="section-block">
+    <div class="section-header">
+      <span>A.</span> Soal Pilihan Ganda
+      <small style="font-family:inherit;font-weight:300;font-size:.85rem;color:rgba(255,255,255,.65);margin-left:1rem;">Pilih jawaban yang paling tepat!</small>
+    </div>
+    <div class="section-body" id="pg-section"></div>
+  </div>
+
+  <!-- ── BAGIAN B ── -->
+  <div class="section-block">
+    <div class="section-header">
+      <span>B.</span> Soal Menjodohkan
+      <small style="font-family:inherit;font-weight:300;font-size:.85rem;color:rgba(255,255,255,.65);margin-left:1rem;">Pilih huruf pasangan yang tepat!</small>
+    </div>
+    <div class="section-body">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;margin-bottom:1.5rem;">
+        <div>
+          <table class="match-table">
+            <thead><tr><th>#</th><th>Kolom A (Konsep)</th><th>Jawaban</th></tr></thead>
+            <tbody id="match-tbody"></tbody>
+          </table>
+        </div>
+        <div>
+          <p style="font-size:.82rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--navy);margin-bottom:.6rem;">Kolom B (Deskripsi)</p>
+          <ul class="col-b-list" id="colb-list"></ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── BAGIAN C ── -->
+  <div class="section-block">
+    <div class="section-header">
+      <span>C.</span> Soal Logika Sederhana
+      <small style="font-family:inherit;font-weight:300;font-size:.85rem;color:rgba(255,255,255,.65);margin-left:1rem;">Tarik kesimpulan logis dari setiap premis!</small>
+    </div>
+    <div class="section-body">
+      <div style="background:var(--sec-bg);border-left:4px solid var(--gold);padding:.75rem 1rem;border-radius:0 4px 4px 0;margin-bottom:1.5rem;font-size:.88rem;line-height:1.7;">
+        <strong>Petunjuk:</strong> Baca premis dengan teliti. Identifikasi hubungan sebab-akibat / pola. Tarik kesimpulan logis (bukan opini). Gunakan konsistensi konsep seputar materi Nilai, Norma, dan Lembaga Sosial.
+      </div>
+      <div id="logic-section"></div>
+    </div>
+  </div>
+
+  <!-- ── BAGIAN D ── -->
+  <div class="section-block">
+    <div class="section-header"><span>D.</span> Soal Kata Kunci → Uraian</div>
+    <div class="section-body">
+      <p style="font-size:.95rem;margin-bottom:1rem;font-weight:600;color:var(--navy);">Gunakan semua kata kunci berikut dalam uraian Anda:</p>
+      <div class="keywords-display">
+        <span class="keyword-chip">1. Growth Mindset</span>
+        <span class="keyword-chip">2. Budaya Organisasi</span>
+        <span class="keyword-chip">3. Adaptasi Sosial</span>
+        <span class="keyword-chip">4. Inovasi</span>
+        <span class="keyword-chip">5. Kepemimpinan Transformasional</span>
+      </div>
+      <div class="essay-instructions">
+        <strong>Petunjuk Pengerjaan:</strong>
+        <ul>
+          <li>Gunakan <strong>semua kata kunci</strong></li>
+          <li>Kembangkan menjadi minimal <strong>10 kalimat</strong></li>
+          <li>Susun dalam <strong>2 paragraf logis</strong> dan sistematis</li>
+          <li><strong>Paragraf 1:</strong> konsep &amp; definisi</li>
+          <li><strong>Paragraf 2:</strong> implementasi &amp; contoh</li>
+          <li>Gunakan <strong>bahasa formal</strong></li>
+          <li>Beri <u>garis bawah</u> pada kata kunci</li>
+        </ul>
+      </div>
+      <textarea class="essay-textarea" id="essay-answer" placeholder="Tulis uraian Anda di sini dalam 2 paragraf..."></textarea>
+      <div class="char-counter"><span id="char-count">0</span> karakter</div>
+    </div>
+  </div>
+
+  <!-- SUBMIT -->
+  <div class="submit-area">
+    <button class="btn-submit" onclick="handleSubmit()">📥 Kumpulkan &amp; Unduh Jawaban (PDF)</button>
+    <p class="submit-note">Pastikan semua jawaban telah diisi. Setelah dikumpulkan, soal tidak dapat dikerjakan ulang pada percobaan ini.</p>
+  </div>
+
+</div><!-- end exam-wrapper -->
+
+<!-- RESULT MODAL -->
+<div id="result-overlay">
+  <div class="result-card">
+    <h2>✅ Jawaban Berhasil Dikumpulkan</h2>
+    <p>Terima kasih telah mengerjakan soal dengan jujur dan tekun.<br>Unduh file PDF jawaban Anda dan serahkan kepada Bapak/Ibu Guru.</p>
+    <button class="btn-download" onclick="downloadPDF(false)">⬇ Unduh PDF Jawaban</button>
+    <br><br>
+    <small style="color:var(--muted);font-size:.8rem;">PDF sudah bertanda air "Untuk Dikumpulkan ke Guru"</small>
+  </div>
+</div>
+
+<!-- AUTO-SUBMIT MODAL -->
+<div id="autosubmit-overlay">
+  <div class="as-card">
+    <div class="as-icon">⏰</div>
+    <h2>Waktu Habis!</h2>
+    <p>Waktu pengerjaan <strong>80 menit</strong> telah berakhir.<br>Jawaban Anda sedang dikumpulkan dan diunduh secara otomatis…</p>
+    <div class="as-spinner"></div>
+  </div>
+</div>
+
+<script>
+/* ═══════════════════════════════════════════════════
+   DATA SOAL
+═══════════════════════════════════════════════════ */
+const pgQuestions = [
+  { q: "Seorang siswa tetap menolak menyontek meskipun seluruh teman sekelas melakukannya. Ia merasa bersalah bahkan sebelum bertindak. Fenomena ini menunjukkan…", opts: ["Nilai dominan","Nilai instrumental","Nilai mendarah daging","Norma hukum","Norma kesopanan"] },
+  { q: "Maraknya tren <em>flexing</em> di media sosial menunjukkan bahwa nilai sosial dalam masyarakat digital…", opts: ["Bersifat tetap dan stabil","Dibentuk melalui interaksi dan pengaruh sosial","Ditentukan negara","Tidak berubah oleh teknologi","Tidak memengaruhi perilaku"] },
+  { q: "Korupsi dipandang sebagai pelanggaran serius karena…", opts: ["Hanya melanggar norma kebiasaan","Melanggar norma hukum dengan sanksi memaksa","Tidak berdampak sosial","Bersifat pribadi","Tidak diatur negara"] },
+  { q: "Seorang anak secara otomatis memberi salam kepada orang tua tanpa disuruh. Hal ini menunjukkan…", opts: ["Sanksi sosial","Internalisasi nilai","Sosialisasi sekunder","Kontrol eksternal","Adaptasi sosial"] },
+  { q: "Sekolah tidak hanya mengajarkan ilmu, tetapi juga mereproduksi stratifikasi sosial. Ini merupakan fungsi…", opts: ["Manifes","Laten","Adaptif","Integratif","Represif"] },
+  { q: "Remaja yang mulai merokok karena lingkungan pertemanan menunjukkan teori…", opts: ["Labeling","Konflik","Asosiasi diferensial","Fungsionalisme","Interaksionisme"] },
+  { q: "Guru memberikan edukasi sebelum ujian agar siswa tidak menyontek. Ini termasuk kontrol sosial…", opts: ["Represif","Preventif","Koersif","Formal","Kuratif"] },
+  { q: "Kondisi masyarakat yang stabil karena norma dijalankan konsisten disebut…", opts: ["Integrasi","Adaptasi","Keajekan","Asimilasi","Disorganisasi"] },
+  { q: "Keluarga disebut agen sosialisasi primer karena…", opts: ["Mengatur politik","Membentuk kepribadian dasar","Menegakkan hukum","Mengelola ekonomi","Mengatur konflik"] },
+  { q: "Perbedaan utama nilai materiel dan imateriel adalah…", opts: ["Fungsi sosial","Sumber nilai","Tingkat kepentingan","Wujud dan sifatnya","Pengaruh budaya"] },
+  { q: "Aturan tidak tertulis namun ditaati masyarakat termasuk…", opts: ["Norma hukum","Norma formal","Norma nonformal","Norma negara","Norma global"] },
+  { q: "Menurut Berger, lembaga sosial berfungsi…", opts: ["Menghapus konflik","Mengarahkan perilaku sesuai pola masyarakat","Membebaskan individu","Menghilangkan norma","Meniadakan struktur sosial"] },
+  { q: "Penggunaan atribut agama sebagai identitas menunjukkan fungsi…", opts: ["Integrasi","Diferensiasi","Identifikasi sosial","Dominasi","Adaptasi"] },
+  { q: "Pemberian penghargaan kepada siswa berprestasi merupakan…", opts: ["Hukuman","Sanksi negatif","Reward","Represi","Kontrol koersif"] },
+  { q: "Perubahan peran gender dalam pekerjaan termasuk…", opts: ["Penyimpangan negatif","Penyimpangan primer","Penyimpangan sekunder","Penyimpangan positif","Deviasi absolut"] },
+  { q: "Adat yang terbentuk secara alami disebut…", opts: ["Enacted institution","Crescive institution","Formal institution","Modern institution","Global institution"] },
+  { q: "Fungsi lembaga politik dalam menjaga kedaulatan negara adalah…", opts: ["Internal control","External security","Sosialisasi","Adaptasi budaya","Integrasi sosial"] },
+  { q: "Sanksi berupa pengucilan sosial termasuk norma…", opts: ["Hukum","Negara","Adat","Ekonomi","Global"] },
+  { q: "Nilai yang mendorong seseorang bertindak disebut…", opts: ["Nilai instrumental","Nilai dominan","Nilai motivasional","Nilai sosial","Nilai normatif"] },
+  { q: "Pengendalian sosial melalui ancaman atau kekerasan termasuk…", opts: ["Preventif","Persuasif","Edukatif","Koersif","Adaptif"] },
+];
+
+const matchColA = ["Nilai materiel","Norma hukum","Fungsi laten","Lembaga keluarga","Keajekan","Penyimpangan positif","Sosialisasi","Simbol agama","Preventif","Adat"];
+const matchColB = {
+  A: "Pengendalian sebelum pelanggaran",
+  B: "Identitas keagamaan",
+  C: "Stabilitas sosial",
+  D: "Membentuk kepribadian",
+  E: "Nilai berwujud",
+  F: "Fungsi tidak disadari",
+  G: "Inovasi yang diterima",
+  H: "Proses belajar nilai",
+  I: "Aturan dengan sanksi tegas",
+  J: "Tradisi turun-temurun"
+};
+
+const logicGroups = [
+  { title: "A — Penalaran Deduktif", type: "Deduktif",
+    items: [
+      "Semua lembaga sosial mengatur perilaku.\nSekolah adalah lembaga sosial.",
+      "Semua penyimpangan dipelajari.\nMenyontek adalah penyimpangan.",
+      "Semua nilai memengaruhi tindakan.\nNilai kejujuran dianut siswa.",
+      "Semua norma adat mengikat.\nTradisi lokal adalah adat.",
+      "Semua pengendalian sosial bertujuan keteraturan.\nHukuman adalah kontrol sosial.",
+    ]},
+  { title: "B — Penalaran Induktif", type: "Induktif",
+    items: [
+      "Banyak siswa menyontek karena tekanan teman.",
+      "Banyak keluarga membentuk karakter anak.",
+      "Banyak pelanggaran mendapat sanksi.",
+      "Banyak inovasi diterima masyarakat.",
+      "Banyak norma dilanggar saat kontrol lemah.",
+    ]},
+  { title: "C — Penalaran Abduktif", type: "Abduktif",
+    items: [
+      "Siswa tiba-tiba disiplin.",
+      "Masyarakat menjadi tertib.",
+      "Penyimpangan remaja meningkat.",
+      "Konflik sosial menurun.",
+      "Sekolah elit mempertahankan status.",
+    ]},
+  { title: "D — Analogi", type: "Analogis",
+    items: [
+      "Norma : masyarakat = aturan : …",
+      "Keluarga : sosialisasi = sekolah : …",
+      "Hukum : sanksi = nilai : …",
+      "Adat : tradisi = sekolah : …",
+      "Penyimpangan : deviasi = norma : …",
+    ]},
+  { title: "E — Logika Formal", type: "Logika Formal",
+    items: [
+      "Jika norma dilanggar → sanksi.\nNorma dilanggar → ?",
+      "Jika nilai kuat → perilaku konsisten.\nNilai lemah → ?",
+      "Jika sosialisasi gagal → deviasi.\nSosialisasi berhasil → ?",
+      "Jika kontrol kuat → tertib.\nKontrol lemah → ?",
+      "Jika lembaga efektif → stabilitas.\nTidak efektif → ?",
+    ]},
+];
+
+/* ═══════════════════════════════════════════════════
+   CONSTANTS & STORAGE KEYS
+═══════════════════════════════════════════════════ */
+const ATTEMPTS_KEY = 'sos_bab4_2526_v3_attempts';  // { email: { count, lastStart } }
+const SESSION_KEY  = 'sos_bab4_2526_v3_session';   // { email, kelas, absen, nama, attemptNum, startTime, completed }
+const MAX_ATTEMPTS = 3;
+const DURATION_MS  = 80 * 60 * 1000;               // 80 minutes
+
+/* ═══════════════════════════════════════════════════
+   STORAGE HELPERS
+═══════════════════════════════════════════════════ */
+function getAttemptData(email) {
+  try {
+    const all = JSON.parse(localStorage.getItem(ATTEMPTS_KEY) || '{}');
+    return all[email.toLowerCase().trim()] || { count: 0 };
+  } catch { return { count: 0 }; }
+}
+
+function incrementAttempt(email) {
+  try {
+    const all = JSON.parse(localStorage.getItem(ATTEMPTS_KEY) || '{}');
+    const key = email.toLowerCase().trim();
+    if (!all[key]) all[key] = { count: 0 };
+    all[key].count++;
+    all[key].lastStart = Date.now();
+    localStorage.setItem(ATTEMPTS_KEY, JSON.stringify(all));
+    return all[key].count;
+  } catch { return 1; }
+}
+
+function getSession() {
+  try { return JSON.parse(localStorage.getItem(SESSION_KEY) || 'null'); }
+  catch { return null; }
+}
+
+function saveSession(data) {
+  try { localStorage.setItem(SESSION_KEY, JSON.stringify(data)); } catch {}
+}
+
+function markSessionComplete() {
+  const s = getSession();
+  if (s) { s.completed = true; saveSession(s); }
+}
+
+/* ═══════════════════════════════════════════════════
+   SHOW / HIDE HELPERS
+═══════════════════════════════════════════════════ */
+function showExam(session) {
+  document.getElementById('identity-page').classList.add('hidden');
+  document.getElementById('timer-bar').classList.add('visible');
+  document.getElementById('exam-wrapper').style.display = '';
+
+  // Populate student strip
+  document.getElementById('ss-nama').textContent  = session.nama;
+  document.getElementById('ss-email').textContent = session.email;
+  document.getElementById('ss-kelas').textContent = session.kelas;
+  document.getElementById('ss-absen').textContent = session.absen;
+  document.getElementById('ss-attempt').textContent =
+    `Percobaan ke-${session.attemptNum} dari ${MAX_ATTEMPTS}`;
+}
+
+function showLockedScreen(reason) {
+  document.getElementById('identity-page').classList.add('hidden');
+  document.getElementById('timer-bar').classList.remove('visible');
+  document.getElementById('exam-wrapper').style.display = 'none';
+
+  const icon  = document.getElementById('ls-icon');
+  const title = document.getElementById('ls-title');
+  const body  = document.getElementById('ls-body');
+
+  if (reason === 'timeout') {
+    icon.textContent  = '⏰';
+    title.textContent = 'Waktu 80 Menit Telah Habis';
+    body.textContent  = 'Waktu pengerjaan telah habis. Jawaban Anda telah dikumpulkan dan diunduh secara otomatis. Serahkan file PDF kepada Bapak/Ibu Guru.';
+  } else if (reason === 'submitted') {
+    icon.textContent  = '✅';
+    title.textContent = 'Jawaban Telah Dikumpulkan';
+    body.textContent  = 'Terima kasih. Sesi ujian ini telah ditutup. Serahkan file PDF yang sudah diunduh kepada Bapak/Ibu Guru.';
+  } else {
+    icon.textContent  = '🔒';
+    title.textContent = 'Sesi Ujian Telah Berakhir';
+    body.textContent  = 'Sesi pengerjaan soal ini telah ditutup. Silakan hubungi Bapak/Ibu Guru untuk informasi lebih lanjut.';
+  }
+  document.getElementById('locked-screen').classList.add('active');
+}
+
+/* ═══════════════════════════════════════════════════
+   PAGE INIT
+═══════════════════════════════════════════════════ */
+(function init() {
+  const session = getSession();
+  if (!session) return; // show identity page (already visible)
+
+  if (session.completed) {
+    showLockedScreen('submitted');
+    return;
+  }
+
+  // Check if timer already expired
+  const elapsed = Date.now() - session.startTime;
+  if (elapsed >= DURATION_MS) {
+    markSessionComplete();
+    showLockedScreen('timeout');
+    return;
+  }
+
+  // Restore active session
+  showExam(session);
+  startTimer(session.startTime);
+})();
+
+/* ═══════════════════════════════════════════════════
+   IDENTITY PAGE — START EXAM
+═══════════════════════════════════════════════════ */
+function startExam() {
+  const email = document.getElementById('id-email').value.trim().toLowerCase();
+  const kelas = document.getElementById('id-kelas').value;
+  const absen = document.getElementById('id-absen').value.trim();
+  const nama  = document.getElementById('id-nama').value.trim();
+
+  // Clear previous errors
+  ['id-email','id-kelas','id-absen','id-nama'].forEach(id => {
+    document.getElementById(id).classList.remove('err');
+  });
+  document.getElementById('idp-err').style.display = 'none';
+
+  // Validate
+  let valid = true;
+  if (!email || !email.includes('@')) { document.getElementById('id-email').classList.add('err'); valid = false; }
+  if (!kelas)  { document.getElementById('id-kelas').classList.add('err'); valid = false; }
+  if (!absen)  { document.getElementById('id-absen').classList.add('err'); valid = false; }
+  if (!nama)   { document.getElementById('id-nama').classList.add('err'); valid = false; }
+
+  if (!valid) {
+    const err = document.getElementById('idp-err');
+    err.textContent = '⚠️ Harap lengkapi semua kolom identitas sebelum memulai.';
+    err.style.display = 'block';
+    return;
+  }
+
+  // Check attempts
+  const attemptData = getAttemptData(email);
+  const remaining   = MAX_ATTEMPTS - attemptData.count;
+
+  if (remaining <= 0) {
+    document.getElementById('identity-page').classList.add('hidden');
+    document.getElementById('mas-email-display').textContent = email;
+    document.getElementById('max-attempts-screen').classList.add('active');
+    return;
+  }
+
+  // Record this attempt
+  const attemptNum = incrementAttempt(email);
+
+  // Save session
+  const session = { email, kelas, absen, nama, attemptNum, startTime: Date.now(), completed: false };
+  saveSession(session);
+
+  // Show exam
+  showExam(session);
+  startTimer(session.startTime);
+}
+
+// Email blur → show attempt status
+document.getElementById('id-email').addEventListener('blur', function() {
+  const email = this.value.trim().toLowerCase();
+  const chip  = document.getElementById('attempt-chip');
+  if (!email || !email.includes('@')) { chip.style.display = 'none'; return; }
+  const data = getAttemptData(email);
+  const left = MAX_ATTEMPTS - data.count;
+  chip.style.display = '';
+  if (left <= 0) {
+    chip.className = 'attempt-chip bad';
+    chip.innerHTML = `❌ Email ini telah mencapai batas <strong>${MAX_ATTEMPTS}×</strong> percobaan. Tidak dapat mengerjakan lagi.`;
+  } else if (data.count > 0) {
+    chip.className = 'attempt-chip warn';
+    chip.innerHTML = `⚠️ Sudah mengerjakan <strong>${data.count}×</strong>. Sisa kesempatan: <strong>${left}×</strong>.`;
+  } else {
+    chip.className = 'attempt-chip ok';
+    chip.innerHTML = `✅ Email baru terdeteksi. Sisa kesempatan: <strong>${MAX_ATTEMPTS}×</strong>.`;
+  }
+});
+
+/* ═══════════════════════════════════════════════════
+   WINDOW BLUR / FOCUS TRACKING
+═══════════════════════════════════════════════════ */
+let blurCount   = 0;
+let examActive  = false;
+
+function updateBadge() {
+  document.getElementById('badge-count').textContent = blurCount;
+  document.getElementById('blur-badge').classList.toggle('has-exits', blurCount > 0);
+}
+
+function closeBlurWarning() {
+  document.getElementById('blur-warning-overlay').classList.remove('active');
+}
+
+document.addEventListener('visibilitychange', () => {
+  if (!examActive) return;
+  if (document.hidden) {
+    blurCount++;
+    updateBadge();
+    document.getElementById('blur-count-label').textContent = `Keluar jendela: ${blurCount} kali`;
+    document.getElementById('blur-warning-overlay').classList.add('active');
+  }
+});
+
+window.addEventListener('blur', () => {
+  if (!examActive || document.hidden) return;
+  blurCount++;
+  updateBadge();
+  document.getElementById('blur-count-label').textContent = `Keluar jendela: ${blurCount} kali`;
+  document.getElementById('blur-warning-overlay').classList.add('active');
+});
+
+/* ═══════════════════════════════════════════════════
+   TIMER
+═══════════════════════════════════════════════════ */
+let timerInterval = null;
+
+function formatTime(ms) {
+  if (ms <= 0) return '00:00';
+  const s = Math.floor(ms / 1000);
+  return `${String(Math.floor(s / 60)).padStart(2,'0')}:${String(s % 60).padStart(2,'0')}`;
+}
+
+function startTimer(startTime) {
+  examActive = true;
+  const display = document.getElementById('timer-display');
+
+  if (timerInterval) clearInterval(timerInterval);
+  timerInterval = setInterval(() => {
+    const remaining = DURATION_MS - (Date.now() - startTime);
+    if (remaining <= 0) {
+      display.textContent = '00:00';
+      clearInterval(timerInterval);
+      autoSubmit();
+      return;
+    }
+    display.textContent = formatTime(remaining);
+    display.classList.toggle('warn', remaining < 10 * 60 * 1000);
+  }, 500);
+}
+
+/* ═══════════════════════════════════════════════════
+   RENDER: PILIHAN GANDA
+═══════════════════════════════════════════════════ */
+const letters = ['A','B','C','D','E'];
+const pgSection = document.getElementById('pg-section');
+pgQuestions.forEach((q, qi) => {
+  const item = document.createElement('div');
+  item.className = 'question-item';
+  item.innerHTML = `
+    <div class="q-number">${qi + 1}</div>
+    <div class="q-content">
+      <div class="q-text">${q.q}</div>
+      <div class="options-grid">
+        ${q.opts.map((opt, oi) => `
+          <label class="option-label" id="lbl-${qi}-${oi}">
+            <input type="radio" name="pg${qi}" value="${letters[oi]}" onchange="highlightOption(${qi})">
+            <span><strong>${letters[oi]}.</strong> ${opt}</span>
+          </label>`).join('')}
+      </div>
+    </div>`;
+  pgSection.appendChild(item);
+});
+
+function highlightOption(qi) {
+  letters.forEach((_, oi) => {
+    const lbl = document.getElementById(`lbl-${qi}-${oi}`);
+    const inp = lbl && lbl.querySelector('input');
+    if (lbl && inp) lbl.classList.toggle('selected', inp.checked);
+  });
+}
+
+/* ═══════════════════════════════════════════════════
+   RENDER: MENJODOHKAN
+═══════════════════════════════════════════════════ */
+const matchTbody = document.getElementById('match-tbody');
+matchColA.forEach((concept, i) => {
+  const tr = document.createElement('tr');
+  tr.innerHTML = `<td>${i+1}</td><td>${concept}</td>
+    <td><select id="match${i}"><option value="">–</option>
+    ${Object.keys(matchColB).map(k=>`<option value="${k}">${k}</option>`).join('')}</select></td>`;
+  matchTbody.appendChild(tr);
+});
+const colbList = document.getElementById('colb-list');
+Object.entries(matchColB).forEach(([k,v]) => {
+  const li = document.createElement('li');
+  li.innerHTML = `<strong>${k}.</strong> ${v}`;
+  colbList.appendChild(li);
+});
+
+/* ═══════════════════════════════════════════════════
+   RENDER: LOGIKA SEDERHANA
+═══════════════════════════════════════════════════ */
+const logicSection = document.getElementById('logic-section');
+logicGroups.forEach((group, gi) => {
+  const div = document.createElement('div');
+  div.className = 'logic-group';
+  div.innerHTML = `<div class="logic-group-title">${group.title}</div>`;
+  group.items.forEach((premise, pi) => {
+    const item = document.createElement('div');
+    item.className = 'logic-item';
+    const premHtml = premise.split('\n').map(l=>`<span>${l}</span>`).join('<br>');
+    item.innerHTML = `
+      <div class="logic-premise">
+        <em>${group.type} #${pi+1}</em>
+        ${premHtml}
+      </div>
+      <input type="text" class="logic-answer" id="logic-${gi}-${pi}" placeholder="Kesimpulan…">`;
+    div.appendChild(item);
+  });
+  logicSection.appendChild(div);
+});
+
+/* Essay char counter */
+const essayTA = document.getElementById('essay-answer');
+const charCnt = document.getElementById('char-count');
+essayTA.addEventListener('input', () => { charCnt.textContent = essayTA.value.length; });
+
+/* ═══════════════════════════════════════════════════
+   COLLECT ANSWERS
+═══════════════════════════════════════════════════ */
+function collectAnswers() {
+  const ans = { pg: [], match: [], logic: [], essay: '' };
+  pgQuestions.forEach((_, qi) => {
+    const sel = document.querySelector(`input[name="pg${qi}"]:checked`);
+    ans.pg.push(sel ? sel.value : '-');
+  });
+  matchColA.forEach((_, i) => {
+    const sel = document.getElementById(`match${i}`);
+    ans.match.push(sel ? sel.value || '-' : '-');
+  });
+  logicGroups.forEach((group, gi) => {
+    const items = [];
+    group.items.forEach((_, pi) => {
+      const inp = document.getElementById(`logic-${gi}-${pi}`);
+      items.push(inp ? inp.value.trim() || '-' : '-');
+    });
+    ans.logic.push({ title: group.title, items });
+  });
+  ans.essay = essayTA.value.trim();
+  return ans;
+}
+
+/* ═══════════════════════════════════════════════════
+   HANDLE SUBMIT (manual)
+═══════════════════════════════════════════════════ */
+function handleSubmit() {
+  if (!examActive) return;
+  if (!confirm('Apakah Anda yakin ingin mengumpulkan jawaban?\nPastikan semua sudah diisi.')) return;
+  examActive = false;
+  clearInterval(timerInterval);
+  markSessionComplete();
+  document.getElementById('result-overlay').classList.add('active');
+}
+
+/* ═══════════════════════════════════════════════════
+   AUTO-SUBMIT (timer habis)
+═══════════════════════════════════════════════════ */
+function autoSubmit() {
+  if (!examActive) return;
+  examActive = false;
+  markSessionComplete();
+  document.getElementById('autosubmit-overlay').classList.add('active');
+  setTimeout(() => { downloadPDF(true); }, 2200);
+  setTimeout(() => {
+    document.getElementById('autosubmit-overlay').classList.remove('active');
+    showLockedScreen('timeout');
+  }, 5500);
+}
+
+/* ═══════════════════════════════════════════════════
+   DOWNLOAD PDF  — rapi, watermark tidak tumpang tindih
+═══════════════════════════════════════════════════ */
+function downloadPDF(fromAutoSubmit) {
+  const { jsPDF } = window.jspdf;
+  const doc = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' });
+
+  const session = getSession();
+  const email   = session ? session.email      : '—';
+  const kelas   = session ? session.kelas      : '—';
+  const absen   = session ? session.absen      : '—';
+  const nama    = session ? session.nama       : '—';
+  const attempt = session ? session.attemptNum : 1;
+
+  const answers = collectAnswers();
+
+  /* Layout constants */
+  const PW = 210, PH = 297;
+  const MX = 18,  MY = 16;
+  const CW = PW - MX * 2;
+  const BOTTOM = PH - MY - 6;
+  const LH = 6.5;
+  let y = 0;
+
+  /* ── Page decoration (watermark drawn FIRST, content on top) ── */
+  function drawPageBase() {
+    // Double border frame
+    doc.setDrawColor(13, 43, 85); doc.setLineWidth(0.7);
+    doc.rect(10, 10, PW - 20, PH - 20);
+    doc.setLineWidth(0.22);
+    doc.rect(13, 13, PW - 26, PH - 26);
+
+    // Watermark — small, very light, drawn before all content
+    doc.setFont('helvetica', 'bold');
+    doc.setFontSize(9);
+    doc.setTextColor(236, 236, 236);
+    const wStep = 72;
+    for (let wy = 65; wy < PH - 20; wy += wStep) {
+      doc.text('UNTUK DIKUMPULKAN KE GURU', PW / 2, wy, { align: 'center', angle: 35 });
+    }
+    // Reset colour before any content drawing
+    doc.setTextColor(25, 25, 45);
+  }
+
+  function newPage() {
+    doc.addPage();
+    drawPageBase();
+    y = MY + 4;
+  }
+
+  function checkY(needed) {
+    if (y + needed > BOTTOM) newPage();
+  }
+
+  function sectionBar(label, title) {
+    checkY(14);
+    doc.setFillColor(13, 43, 85);
+    doc.rect(MX, y, CW, 9, 'F');
+    doc.setFontSize(9.5); doc.setFont('helvetica', 'bold'); doc.setTextColor(255, 255, 255);
+    doc.text(`${label}  ${title}`, MX + 3, y + 6.5);
+    y += 13;
+    doc.setTextColor(25, 25, 45);
+  }
+
+  function hrLine(r, g, b, lw) {
+    doc.setDrawColor(r||201, g||168, b||76); doc.setLineWidth(lw||0.3);
+    doc.line(MX, y, PW - MX, y); y += 4;
+  }
+
+  /* ══════════════════════════════════════════
+     PAGE 1 — draw base FIRST, then content
+  ══════════════════════════════════════════ */
+  drawPageBase();
+  y = MY + 4;
+
+  // School header bar
+  doc.setFillColor(13, 43, 85);
+  doc.rect(MX, y, CW, 17, 'F');
+  doc.setFontSize(11); doc.setFont('helvetica', 'bold'); doc.setTextColor(201, 168, 76);
+  doc.text('SMA BPK PENABUR TASIKMALAYA', PW / 2, y + 6.5, { align: 'center' });
+  doc.setFontSize(7.5); doc.setFont('helvetica', 'normal'); doc.setTextColor(210, 210, 210);
+  doc.text('Mata Pelajaran Sosiologi  |  Kelas 10  |  Tahun Pelajaran 2025/2026', PW / 2, y + 13, { align: 'center' });
+  y += 21;
+
+  doc.setFontSize(12); doc.setFont('helvetica', 'bold'); doc.setTextColor(13, 43, 85);
+  doc.text('LEMBAR JAWABAN FORMATIF BAB 4', PW / 2, y, { align: 'center' });
+  y += 3;
+  hrLine(201, 168, 76, 0.5);
+
+  // ── Identity box ──
+  doc.setFillColor(245, 240, 232);
+  doc.roundedRect(MX, y, CW, 30, 2, 2, 'F');
+  doc.setDrawColor(180, 160, 110); doc.setLineWidth(0.35);
+  doc.roundedRect(MX, y, CW, 30, 2, 2, 'S');
+
+  doc.setFontSize(7); doc.setFont('helvetica', 'bold'); doc.setTextColor(13, 43, 85);
+  doc.text('IDENTITAS PESERTA', MX + 3, y + 5.5);
+
+  const hL = MX + 3, hR = MX + CW / 2 + 3;
+  doc.setFontSize(9); doc.setFont('helvetica', 'normal'); doc.setTextColor(25, 25, 45);
+  doc.text(`Email       :  ${email}`,            hL,  y + 12);
+  doc.text(`Kelas       :  ${kelas}`,             hL,  y + 19);
+  doc.text(`No. Absen :  ${absen}`,              hR,  y + 19);
+  doc.text(`Nama Lengkap :  ${nama}`,            hL,  y + 26);
+  doc.setFont('helvetica', 'bold'); doc.setTextColor(13, 43, 85);
+  doc.text(`Percobaan ke-${attempt} dari ${MAX_ATTEMPTS}`, hR, y + 26);
+  y += 34;
+
+  doc.setFontSize(8.5); doc.setFont('helvetica', 'bolditalic'); doc.setTextColor(140, 0, 0);
+  doc.text('** KERJAKAN SECARA JUJUR DAN TEKUN! **', PW / 2, y, { align: 'center' });
+  y += 4;
+  hrLine(13, 43, 85, 0.4);
+
+  /* ══════════════════════════════════════════
+     BAGIAN A — PILIHAN GANDA
+     5 kolom, zebra stripe
+  ══════════════════════════════════════════ */
+  sectionBar('A.', 'Pilihan Ganda');
+
+  const PG_COLS = 5;
+  const pgColW  = CW / PG_COLS;
+
+  for (let row = 0; row < Math.ceil(answers.pg.length / PG_COLS); row++) {
+    checkY(LH + 2);
+    if (row % 2 === 0) {
+      doc.setFillColor(248, 245, 240);
+      doc.rect(MX, y - 5, CW, LH + 1, 'F');
+    }
+    for (let col = 0; col < PG_COLS; col++) {
+      const idx  = row * PG_COLS + col;
+      if (idx >= answers.pg.length) break;
+      const xPos = MX + col * pgColW + 2;
+      doc.setFontSize(8.5); doc.setFont('helvetica', 'normal'); doc.setTextColor(90, 90, 110);
+      doc.text(`${idx + 1}.`, xPos, y);
+      doc.setFont('helvetica', 'bold'); doc.setTextColor(13, 43, 85);
+      doc.text(answers.pg[idx], xPos + 8, y);
+    }
+    y += LH;
+  }
+  y += 5;
+
+  /* ══════════════════════════════════════════
+     BAGIAN B — MENJODOHKAN
+     2 kolom
+  ══════════════════════════════════════════ */
+  sectionBar('B.', 'Menjodohkan');
+
+  const MC = 2, mcW = CW / MC;
+  for (let row = 0; row < Math.ceil(matchColA.length / MC); row++) {
+    checkY(LH + 2);
+    if (row % 2 === 0) {
+      doc.setFillColor(248, 245, 240);
+      doc.rect(MX, y - 5, CW, LH + 1, 'F');
+    }
+    for (let col = 0; col < MC; col++) {
+      const idx  = row * MC + col;
+      if (idx >= matchColA.length) break;
+      const xPos = MX + col * mcW + 2;
+      const ans  = answers.match[idx] || '-';
+      doc.setFontSize(8.5); doc.setFont('helvetica', 'normal'); doc.setTextColor(50, 50, 70);
+      const conceptTrunc = matchColA[idx].length > 22
+        ? matchColA[idx].substring(0, 22) + '…'
+        : matchColA[idx];
+      doc.text(`${idx + 1}. ${conceptTrunc}`, xPos, y);
+      doc.setFont('helvetica', 'bold'); doc.setTextColor(13, 43, 85);
+      doc.text(`→ ${ans}`, xPos + mcW - 22, y);
+    }
+    y += LH;
+  }
+  y += 5;
+
+  /* ══════════════════════════════════════════
+     BAGIAN C — LOGIKA SEDERHANA
+  ══════════════════════════════════════════ */
+  sectionBar('C.', 'Logika Sederhana');
+
+  logicGroups.forEach((group, gi) => {
+    checkY(12);
+    doc.setFillColor(232, 237, 248);
+    doc.rect(MX, y - 5, CW, 7.5, 'F');
+    doc.setFontSize(8.5); doc.setFont('helvetica', 'bold'); doc.setTextColor(13, 43, 85);
+    doc.text(group.title, MX + 3, y);
+    y += 6;
+
+    answers.logic[gi].items.forEach((ans, pi) => {
+      const premRaw = group.items[pi].replace(/\n/g, '  |  ');
+      checkY(LH * 2 + 4);
+
+      if (pi % 2 === 0) {
+        doc.setFillColor(252, 250, 246);
+        doc.rect(MX + 2, y - 4.5, CW - 4, LH * 2 + 3, 'F');
+      }
+
+      // Number
+      doc.setFontSize(8); doc.setFont('helvetica', 'bold'); doc.setTextColor(120, 120, 150);
+      doc.text(`${pi + 1}.`, MX + 3, y);
+
+      // Premise
+      doc.setFont('helvetica', 'normal'); doc.setTextColor(70, 70, 100);
+      const premLines = doc.splitTextToSize(`Premis: ${premRaw}`, CW - 18);
+      doc.text(premLines[0], MX + 9, y);
+      y += 5.5;
+
+      // Answer
+      checkY(LH + 1);
+      doc.setFontSize(8.5); doc.setFont('helvetica', 'bold'); doc.setTextColor(13, 43, 85);
+      doc.text('Jawaban :', MX + 9, y);
+      doc.setFont('helvetica', 'normal'); doc.setTextColor(25, 25, 45);
+      const ansLines = doc.splitTextToSize(ans || '-', CW - 46);
+      ansLines.forEach((l, li) => {
+        if (li > 0) { checkY(LH); y += LH; }
+        doc.text(l, MX + 31, y);
+      });
+
+      // Thin divider
+      doc.setDrawColor(220, 215, 205); doc.setLineWidth(0.18);
+      doc.line(MX + 9, y + 2.5, PW - MX, y + 2.5);
+      y += 6;
+    });
+    y += 2;
+  });
+
+  /* ══════════════════════════════════════════
+     BAGIAN D — URAIAN KATA KUNCI
+  ══════════════════════════════════════════ */
+  sectionBar('D.', 'Kata Kunci → Uraian');
+
+  const keywords = ['Growth Mindset','Budaya Organisasi','Adaptasi Sosial','Inovasi','Kepemimpinan Transformasional'];
+  checkY(LH + 2);
+  doc.setFontSize(7.5); doc.setFont('helvetica', 'bold'); doc.setTextColor(13, 43, 85);
+  doc.text('Kata Kunci: ' + keywords.map((k,i)=>`(${i+1}) ${k}`).join('  |  '), MX, y);
+  y += LH + 3;
+
+  const essayText  = answers.essay || '(Tidak diisi)';
+  const essayLines = doc.splitTextToSize(essayText, CW);
+  essayLines.forEach(l => {
+    checkY(LH);
+    doc.setFontSize(9); doc.setFont('helvetica', 'normal'); doc.setTextColor(25, 25, 45);
+    doc.text(l, MX, y);
+    y += LH;
+  });
+
+  /* ── Footer ── */
+  y += 8;
+  checkY(40);
+  hrLine(201, 168, 76, 0.35);
+
+  // Catatan integritas
+  const exitNote = blurCount === 0
+    ? 'Tidak ada rekaman keluar jendela ujian. ✔ Siswa mengerjakan dengan jujur.'
+    : `Tercatat ${blurCount} kali keluar / berpindah jendela ujian. Harap menjadi bahan evaluasi integritas akademik.`;
+  const exitRGB = blurCount === 0 ? [10,100,40] : [150,0,0];
+  const boxFill = blurCount === 0 ? [242,252,245] : [255,240,240];
+
+  doc.setFillColor(...boxFill);
+  doc.roundedRect(MX, y, CW, 16, 2, 2, 'F');
+  doc.setDrawColor(...exitRGB); doc.setLineWidth(0.4);
+  doc.roundedRect(MX, y, CW, 16, 2, 2, 'S');
+
+  doc.setFontSize(7.5); doc.setFont('helvetica', 'bold'); doc.setTextColor(...exitRGB);
+  doc.text(blurCount === 0 ? '✔  CATATAN INTEGRITAS' : '⚠  CATATAN INTEGRITAS', MX + 3, y + 6);
+
+  doc.setFontSize(8); doc.setFont('helvetica', blurCount === 0 ? 'normal' : 'bold');
+  const exitLines = doc.splitTextToSize(exitNote, CW - 8);
+  exitLines.forEach((l, li) => doc.text(l, MX + 3, y + 11 + li * 4.5));
+  y += 20;
+
+  // Submission info
+  const tgl = new Date().toLocaleDateString('id-ID', { weekday:'long', year:'numeric', month:'long', day:'numeric' });
+  const submitMode = fromAutoSubmit ? 'Dikumpulkan otomatis (waktu habis)' : 'Dikumpulkan secara mandiri';
+  doc.setFontSize(8); doc.setFont('helvetica', 'italic'); doc.setTextColor(100,100,120);
+  doc.text(`${submitMode}  •  ${tgl}`, MX, y);
+  y += 13;
+
+  // Signature line
+  doc.setDrawColor(80,80,100); doc.setLineWidth(0.35);
+  doc.line(MX, y, MX + 58, y); y += 4;
+  doc.setFontSize(8); doc.setFont('helvetica', 'normal'); doc.setTextColor(80,80,100);
+  doc.text('Tanda Tangan Siswa', MX, y);
+
+  // ── Save ──
+  doc.save(`Jawaban_Sosiologi_Bab4_${nama.replace(/\s+/g,'_')}_${kelas}.pdf`);
+
+  // Lock after manual submit download
+  if (!fromAutoSubmit) {
+    setTimeout(() => {
+      document.getElementById('result-overlay').classList.remove('active');
+      showLockedScreen('submitted');
+    }, 1200);
+  }
+}
+</script>
+</body>
+</html>
